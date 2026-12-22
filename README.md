@@ -207,6 +207,12 @@ FILTER_CATEGORY <- NULL
 
 ---
 
+## Results
+
+![Dashboard 1](Result/dashboard1.png)
+
+---
+
 ## 📈 Expected Outcomes
 
 The project aims to provide insights into:
