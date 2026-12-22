@@ -233,8 +233,10 @@ The project aims to provide insights into:
 ## 👩‍💻 Author
 
 **Mariam Fatima**
+**Mahek Khan**
 
 - GitHub: [@MariamF35](https://github.com/MariamF35)
+- GitHub: [@mahekkhan29](https://github.com/mahekkhan29))
 
 ---
 
