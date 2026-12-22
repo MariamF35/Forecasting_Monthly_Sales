@@ -234,9 +234,11 @@ The project aims to provide insights into:
 
 **Mariam Fatima**
 **Mahek Khan**
+**M Trisha**
 
 - GitHub: [@MariamF35](https://github.com/MariamF35)
-- GitHub: [@mahekkhan29](https://github.com/mahekkhan29))
+- GitHub: [@mahekkhan29](https://github.com/mahekkhan29)
+- GitHub: [@trisha3813](https://github.com/trisha3813)
 
 ---
 
