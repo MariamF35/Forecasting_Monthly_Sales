@@ -209,7 +209,14 @@ FILTER_CATEGORY <- NULL
 
 ## Results
 
-![Dashboard 1](Result/dashboard1.png)
+![Dashboard 1](Results/dashboard1.png)
+![Dashboard 2](Results/dashboard2.png)
+![Dashboard 3](Results/dashboard3.png)
+![Dashboard 4](Results/dashboard4.png)
+![Dashboard 5](Results/dashboard5.png)
+![Dashboard 6](Results/dashboard6.png)
+![Dashboard 7](Results/dashboard7.png)
+![ll](Results/dad1.png)
 
 ---
 
