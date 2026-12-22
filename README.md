@@ -1,162 +1,241 @@
-# Monthly Sales Forecasting Using Time Series Analysis
+# 📊 Forecasting Monthly Sales Quantity
 
-## 📌 Project Overview
+An interactive time-series forecasting and sales analytics project built using **R**. This project analyses historical retail data, explores sales patterns, segments customers, and predicts future monthly sales quantities using Seasonal ARIMA (SARIMA).
 
-This project focuses on forecasting monthly sales quantity using historical retail sales data and Time Series Analysis.
-
-The objective is to analyse historical sales patterns, identify trends and seasonal variations, and predict future monthly sales quantities using statistical forecasting techniques implemented in **R Programming Language**.
-
-Three forecasting algorithms are implemented and compared to identify the most suitable model for predicting future sales.
-
-## 🎯 Objectives
-
-- Analyse historical sales data.
-- Convert transaction-level sales records into monthly sales quantities.
-- Identify sales trends and seasonal patterns.
-- Implement ARIMA, Holt-Winters Exponential Smoothing and Seasonal Naive Forecasting.
-- Evaluate and compare the performance of the forecasting algorithms.
-- Predict future monthly sales quantities.
-- Visualize actual sales and forecasted results using graphs.
-
-## 📂 Dataset
-
-**Source:** [Sales Dataset – Kaggle](https://www.kaggle.com/datasets/sahilislam007/sales-dataset)
-
-The project uses a publicly available retail sales dataset from Kaggle.
-
-The dataset will be preprocessed and aggregated into monthly sales quantities before applying forecasting algorithms.
-
-## 🧠 Algorithms Used
-
-### 1. ARIMA (AutoRegressive Integrated Moving Average)
-
-ARIMA is a statistical forecasting technique that uses historical observations and their relationships to predict future values. It is useful for modelling time-series patterns.
-
-### 2. Holt-Winters Exponential Smoothing (ETS)
-
-Holt-Winters is an exponential smoothing technique that considers the level, trend and seasonal components of time-series data to generate forecasts.
-
-### 3. Seasonal Naive Forecasting
-
-Seasonal Naive is a baseline forecasting method that assumes the value for a particular month will be similar to the value recorded in the same month of the previous year.
-
-## 🛠️ Technologies Used
-
-- **Programming Language:** R
-- **IDE:** RStudio
-- **Dataset Source:** Kaggle
-- **Data Processing:** dplyr, lubridate
-- **Data Visualization:** ggplot2
-- **Forecasting:** forecast
-- **Model Evaluation:** MAE, RMSE and MAPE
-
-## ⚙️ Project Methodology
-
-1. Dataset Collection – Download the retail sales dataset from Kaggle.
-2. Data Preprocessing – Handle missing values, convert date columns and prepare the data.
-3. Monthly Aggregation – Calculate the total quantity sold for each month.
-4. Exploratory Data Analysis – Visualize sales trends and identify seasonal patterns.
-5. Model Implementation – Apply ARIMA, Holt-Winters and Seasonal Naive forecasting.
-6. Model Evaluation – Compare the forecasting models using MAE, RMSE and MAPE.
-7. Future Forecasting – Generate predictions for upcoming months.
-8. Result Visualization – Display historical sales, model predictions and forecast comparisons.
-
-## 📊 Expected Results
-
-The project aims to generate:
-
-- Monthly sales trend graphs.
-- Actual versus predicted sales comparisons.
-- Forecasting results from all three algorithms.
-- Model performance comparison tables.
-- Future monthly sales quantity predictions.
-- Identification of the best-performing forecasting model.
-
-## 📁 Project Structure
-
-```text
-Monthly-Sales-Forecasting/
-│
-├── data/
-│   └── sales_dataset.csv
-│
-├── notebooks/
-│   └── sales_analysis.ipynb
-│
-├── R/
-│   └── sales_forecasting.R
-│
-├── results/
-│   ├── graphs/
-│   └── forecasts/
-│
-├── README.md
-└── .gitignore
-```
-
-## 🚀 How to Run the Project
-
-1. Clone this repository:
-
-```bash
-git clone <your-repository-url>
-```
-
-2. Open the project in RStudio.
-
-3. Install the required packages:
-
-```r
-install.packages(c(
-  "forecast",
-  "dplyr",
-  "lubridate",
-  "ggplot2",
-  "Metrics"
-))
-```
-
-4. Place the Kaggle dataset inside the `data` folder.
-
-5. Open `R/sales_forecasting.R`.
-
-6. Run the script to preprocess the dataset, implement the forecasting algorithms and generate predictions.
-
-## 📈 Model Evaluation
-
-The algorithms will be evaluated using:
-
-| Metric | Purpose |
-|---|---|
-| MAE | Measures the average absolute prediction error. |
-| RMSE | Measures prediction error while penalizing larger errors. |
-| MAPE | Measures average percentage prediction error. |
-
-The model with the best performance on the testing data will be selected as the most suitable forecasting model.
-
-## 🔮 Future Scope
-
-- Extend forecasting to individual product categories.
-- Develop an interactive sales forecasting dashboard using R Shiny.
-- Explore additional forecasting techniques.
-- Improve prediction accuracy using more historical sales data.
-
-## 👥 Project Information
-
-**Project Title:** Monthly Sales Forecasting Using Time Series Analysis
-
-**Programming Language:** R
-
-**Project Type:** Academic Case Study
-
-**Domain:** Data Analytics and Time Series Forecasting
-
-## 📚 References
-
-- [Kaggle – Sales Dataset](https://www.kaggle.com/datasets/sahilislam007/sales-dataset)
-- [Forecasting: Principles and Practice](https://otexts.com/fpp3/)
-- [R Forecast Package Documentation](https://pkg.robjhyndman.com/forecast/)
+The project also features an interactive dashboard with multiple visualisations, including a 3D scatter plot, to make the analysis easier to understand.
 
 ---
 
-*This project is developed for academic purposes to understand and implement time-series forecasting techniques using R.*
+## 🎯 Project Objectives
+
+- Analyse historical retail sales data and identify meaningful patterns.
+- Explore monthly sales quantity trends across different categories and regions.
+- Understand customer purchasing behaviour through RFM analysis.
+- Build a time-series forecasting model to predict future monthly sales quantities.
+- Evaluate forecasting performance using statistical error metrics.
+- Present the findings through an interactive visual dashboard.
+
+## ✨ Key Features
+
+### 1. Exploratory Data Analysis (EDA)
+- Analysis of sales, quantity and profit.
+- Category and sub-category performance.
+- Regional and state-wise sales analysis.
+- Customer segment analysis.
+- Product performance and correlation analysis.
+- Monthly sales trends and seasonality.
+
+### 2. RFM Customer Segmentation
+
+Customer segmentation based on:
+
+- **Recency:** How recently a customer made a purchase.
+- **Frequency:** How often a customer purchases.
+- **Monetary:** How much a customer spends.
+
+This helps identify different customer groups and understand purchasing behaviour.
+
+### 3. Time-Series Forecasting
+
+The project uses a **Seasonal Autoregressive Integrated Moving Average (SARIMA)** model.
+
+Forecasting workflow:
+
+1. Aggregate transaction data into monthly sales quantities.
+2. Examine the time series and test stationarity using the Augmented Dickey-Fuller (ADF) test.
+3. Perform seasonal decomposition.
+4. Split the dataset into training and testing sets.
+5. Search for suitable SARIMA parameters.
+6. Select and evaluate the best-performing model.
+7. Compare predicted values against actual values.
+8. Forecast sales quantities for the next six months.
+
+### 4. Model Evaluation
+
+The forecasting model is evaluated using:
+
+| Metric | Purpose |
+|---|---|
+| MAPE | Mean Absolute Percentage Error |
+| MAE | Mean Absolute Error |
+| RMSE | Root Mean Squared Error |
+| AIC | Akaike Information Criterion |
+| BIC | Bayesian Information Criterion |
+
+These metrics help assess forecasting accuracy and model performance.
+
+### 5. Interactive Dashboard
+
+The project generates an HTML dashboard containing:
+
+- Exploratory data analysis visualisations.
+- Customer segmentation analysis.
+- Actual vs. predicted sales quantity.
+- Future six-month forecast.
+- Forecasting diagnostics.
+- Interactive 3D sales quantity visualisation.
+
+The 3D graph explores the relationship between year, month and quantity sold.
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| R | Data analysis and forecasting |
+| RStudio | Development environment |
+| Tidyverse | Data manipulation and analysis |
+| Lubridate | Date and time processing |
+| Forecast | SARIMA modelling and forecasting |
+| urca | Stationarity testing |
+| Plotly | Interactive visualisations |
+| HTMLtools | Dashboard generation |
+| Scales | Graph formatting |
+| LMtest | Statistical model diagnostics |
+
+---
+
+## 📁 Dataset
+
+**Sample - Superstore.csv**
+
+The project uses the Sample Superstore retail dataset, which contains transaction-level information such as:
+
+- Order Date
+- Customer information
+- Product Category and Sub-Category
+- Sales
+- Quantity
+- Profit
+- Discount
+- Region and State
+
+The forecasting target is **Quantity**, representing the number of units sold.
+
+---
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- [R](https://cran.r-project.org/)
+- [RStudio Desktop](https://posit.co/download/rstudio-desktop/)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/your-username/your-repository.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd your-repository
+```
+
+### 3. Keep the dataset and R script together
+
+```text
+Forecasting-Monthly-Sales-Quantity/
+│
+├── Sample - Superstore.csv
+├── Sales_Quantity_Forecasting_Dashboard.R
+├── README.md
+└── Sales_Quantity_Dashboard.html  (generated after execution)
+```
+
+### 4. Open the R script
+
+Open `Sales_Quantity_Forecasting_Dashboard.R` in RStudio.
+
+### 5. Install the required packages
+
+Run the following in the RStudio Console:
+
+```r
+packages <- c(
+  "tidyverse",
+  "lubridate",
+  "plotly",
+  "forecast",
+  "urca",
+  "lmtest",
+  "scales",
+  "maps",
+  "htmltools"
+)
+
+install.packages(packages)
+```
+
+### 6. Run the project
+
+Execute the entire R script.
+
+Once execution is complete, the interactive dashboard will be generated as:
+
+```text
+Sales_Quantity_Dashboard.html
+```
+
+Open the HTML file in a browser to explore the visualisations.
+
+---
+
+## 🔮 Forecasting Configuration
+
+The project is currently configured to:
+
+- Forecast monthly sales quantity.
+- Use the Furniture category by default.
+- Generate a six-month future forecast.
+- Search for suitable SARIMA parameters.
+- Evaluate the model using a train-test split.
+
+To analyse all product categories instead of Furniture, change:
+
+```r
+FILTER_CATEGORY <- "Furniture"
+```
+
+to:
+
+```r
+FILTER_CATEGORY <- NULL
+```
+
+---
+
+## 📈 Expected Outcomes
+
+The project aims to provide insights into:
+
+- Historical monthly sales quantity patterns.
+- Seasonal variations in purchasing behaviour.
+- Product and regional performance.
+- Customer purchasing patterns.
+- Future sales quantity trends.
+- The accuracy and limitations of time-series forecasting.
+
+---
+
+## 🚀 Future Improvements
+
+- Compare SARIMA with other forecasting models such as Prophet and exponential smoothing.
+- Incorporate additional external variables and evaluate their predictive value.
+- Add category-wise and sub-category-wise forecasting.
+- Develop an interactive dashboard with user-selectable filters.
+- Explore machine learning approaches for sales quantity prediction.
+
+---
+
+## 👩‍💻 Author
+
+**Mariam Fatima**
+
+- GitHub: [@MariamF35](https://github.com/MariamF35)
+
+---
+
+*This project explores the application of statistical time-series modelling and data visualisation to retail sales forecasting.*
